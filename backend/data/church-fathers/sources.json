@@ -1,0 +1,206 @@
+[
+  {
+    "title": "The Writings of the Apostolic Fathers",
+    "author": "Alexander Roberts, James Donaldson, and Alexander Crombie",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Ante-Nicene Christian Library, vol. 1",
+    "url": "https://www.gutenberg.org/ebooks/77576",
+    "download_url": "https://www.gutenberg.org/ebooks/77576.txt.utf-8",
+    "local_path": "data/church-fathers/pg77576_apostolic_fathers.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #77576.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 77576,
+      "collection": "Ante-Nicene Christian Library",
+      "volume": 1,
+      "period": "apostolic_fathers",
+      "contains": ["1 Clement", "2 Clement", "Ignatius (7 epistles)", "Polycarp", "Martyrdom of Polycarp", "Didache", "Shepherd of Hermas", "Epistle of Barnabas", "Papias"]
+    }
+  },
+  {
+    "title": "The Writings of Clement of Alexandria, Vol. 1",
+    "author": "Clement of Alexandria; tr. William Wilson",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Ante-Nicene Christian Library, vol. 4",
+    "url": "https://www.gutenberg.org/ebooks/71937",
+    "download_url": "https://www.gutenberg.org/ebooks/71937.txt.utf-8",
+    "local_path": "data/church-fathers/pg71937_clement_alexandria_v1.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #71937.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 71937,
+      "collection": "Ante-Nicene Christian Library",
+      "volume": 4,
+      "period": "ante_nicene",
+      "contains": ["Exhortation to the Heathen", "The Instructor (Paedagogus)"]
+    }
+  },
+  {
+    "title": "The Writings of Clement of Alexandria, Vol. 2",
+    "author": "Clement of Alexandria; tr. William Wilson",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Ante-Nicene Christian Library, vol. 12",
+    "url": "https://www.gutenberg.org/ebooks/73020",
+    "download_url": "https://www.gutenberg.org/ebooks/73020.txt.utf-8",
+    "local_path": "data/church-fathers/pg73020_clement_alexandria_v2.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #73020.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 73020,
+      "collection": "Ante-Nicene Christian Library",
+      "volume": 12,
+      "period": "ante_nicene",
+      "contains": ["Stromata (Miscellanies)", "Who Is the Rich Man That Shall Be Saved?"]
+    }
+  },
+  {
+    "title": "The Confessions of St. Augustine",
+    "author": "St. Augustine of Hippo; tr. Edward Bouverie Pusey",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Confessions",
+    "url": "https://www.gutenberg.org/ebooks/3296",
+    "download_url": "https://www.gutenberg.org/ebooks/3296.txt.utf-8",
+    "local_path": "data/church-fathers/pg3296_augustine_confessions.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #3296.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 3296,
+      "period": "latin_fathers",
+      "contains": ["Confessions, Books I-XIII"]
+    }
+  },
+  {
+    "title": "The City of God, Volume I",
+    "author": "St. Augustine of Hippo; tr. Marcus Dods",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "City of God, Books I-XIII",
+    "url": "https://www.gutenberg.org/ebooks/45304",
+    "download_url": "https://www.gutenberg.org/ebooks/45304.txt.utf-8",
+    "local_path": "data/church-fathers/pg45304_augustine_city_of_god_v1.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #45304.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 45304,
+      "period": "latin_fathers",
+      "contains": ["City of God, Books I-XIII"]
+    }
+  },
+  {
+    "title": "The City of God, Volume II",
+    "author": "St. Augustine of Hippo; tr. Marcus Dods",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "City of God, Books XIV-XXII",
+    "url": "https://www.gutenberg.org/ebooks/45305",
+    "download_url": "https://www.gutenberg.org/ebooks/45305.txt.utf-8",
+    "local_path": "data/church-fathers/pg45305_augustine_city_of_god_v2.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #45305.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 45305,
+      "period": "latin_fathers",
+      "contains": ["City of God, Books XIV-XXII"]
+    }
+  },
+  {
+    "title": "St. Augustine's Writings in Connection with the Donatist Controversy",
+    "author": "St. Augustine of Hippo; tr. John R. King",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Anti-Donatist Writings",
+    "url": "https://www.gutenberg.org/ebooks/45843",
+    "download_url": "https://www.gutenberg.org/ebooks/45843.txt.utf-8",
+    "local_path": "data/church-fathers/pg45843_augustine_donatist.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #45843.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 45843,
+      "period": "latin_fathers",
+      "contains": ["On Baptism", "Answer to Letters of Petilian", "On the Correction of the Donatists"]
+    }
+  },
+  {
+    "title": "Leaves from St. John Chrysostom",
+    "author": "St. John Chrysostom; tr. Mary H. Allies",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Selected Homilies",
+    "url": "https://www.gutenberg.org/ebooks/62447",
+    "download_url": "https://www.gutenberg.org/ebooks/62447.txt.utf-8",
+    "local_path": "data/church-fathers/pg62447_chrysostom_leaves.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #62447.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 62447,
+      "period": "greek_fathers",
+      "contains": ["Selected homilies and writings of St. John Chrysostom"]
+    }
+  },
+  {
+    "title": "The Letters of St. Ambrose, Bishop of Milan",
+    "author": "St. Ambrose of Milan",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Letters",
+    "url": "https://www.gutenberg.org/ebooks/58783",
+    "download_url": "https://www.gutenberg.org/ebooks/58783.txt.utf-8",
+    "local_path": "data/church-fathers/pg58783_ambrose_letters.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #58783.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 58783,
+      "period": "latin_fathers",
+      "contains": ["Letters of St. Ambrose"]
+    }
+  },
+  {
+    "title": "Philosophumena; or, The Refutation of All Heresies, Vol. I",
+    "author": "Hippolytus of Rome; tr. Francis Legge",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Refutation of All Heresies, Books I-V",
+    "url": "https://www.gutenberg.org/ebooks/65478",
+    "download_url": "https://www.gutenberg.org/ebooks/65478.txt.utf-8",
+    "local_path": "data/church-fathers/pg65478_hippolytus_v1.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #65478.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 65478,
+      "period": "ante_nicene",
+      "contains": ["Refutation of All Heresies, Books I-V"]
+    }
+  },
+  {
+    "title": "Philosophumena; or, The Refutation of All Heresies, Vol. II",
+    "author": "Hippolytus of Rome; tr. Francis Legge",
+    "language": "en",
+    "source_type": "church_fathers",
+    "canonical_ref": "Refutation of All Heresies, Books VI-X",
+    "url": "https://www.gutenberg.org/ebooks/67116",
+    "download_url": "https://www.gutenberg.org/ebooks/67116.txt.utf-8",
+    "local_path": "data/church-fathers/pg67116_hippolytus_v2.txt",
+    "rights_status": "public_domain",
+    "rights_notes": "Project Gutenberg public-domain text. Ebook #67116.",
+    "metadata": {
+      "source": "Project Gutenberg",
+      "ebook": 67116,
+      "period": "ante_nicene",
+      "contains": ["Refutation of All Heresies, Books VI-X"]
+    }
+  }
+]

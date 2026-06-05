@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Catechism of the Catholic Church",
+    "author": "Catholic Church",
+    "language": "en",
+    "source_type": "catechism",
+    "canonical_ref": "CCC",
+    "url": "https://www.vatican.va/archive/ENG0015/_INDEX.HTM",
+    "download_url": "https://github.com/nossbigg/catechism-ccc-json/releases/download/v0.0.2/ccc.json",
+    "local_path": "data/catechism/ccc.json",
+    "rights_status": "local_use",
+    "rights_notes": "Local-use dataset derived from publicly available Vatican Catechism HTML and cached JSON release v0.0.2.",
+    "metadata": {
+      "source": "Vatican Catechism archive via catechism-ccc-json",
+      "dataset": "nossbigg/catechism-ccc-json",
+      "dataset_version": "0.0.2",
+      "vatican_archive": "https://www.vatican.va/archive/ENG0015/_INDEX.HTM"
+    }
+  }
+]

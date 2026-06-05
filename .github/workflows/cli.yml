@@ -1,0 +1,36 @@
+name: CLI
+
+on:
+  push:
+    paths:
+      - "cli/catholicai/**"
+      - ".github/workflows/cli.yml"
+  pull_request:
+    paths:
+      - "cli/catholicai/**"
+      - ".github/workflows/cli.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli/catholicai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Install protoc
+        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - name: Install protoc plugins
+        run: |
+          go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+          go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+      - name: Generate proto
+        run: make proto
+      - name: Test
+        run: go test ./...
+      - name: Cross build
+        run: make cross VERSION=0.1.0

@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Code of Canon Law (1983)",
+    "author": "Catholic Church",
+    "language": "en",
+    "source_type": "canon_law",
+    "canonical_ref": "CIC 1983",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html",
+    "download_url": null,
+    "local_path": "data/canon-law/cic_1983.json",
+    "rights_status": "local_use",
+    "rights_notes": "Official English translation published by the Vatican. Text scraped from the Vatican website for local-use research.",
+    "metadata": {
+      "source": "Vatican Archives",
+      "promulgated": "1983-01-25",
+      "effective": "1983-11-27",
+      "books": 7,
+      "canons": 1752
+    }
+  }
+]

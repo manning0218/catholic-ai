@@ -1,0 +1,125 @@
+version: '3'
+
+tasks:
+  sync:
+    desc: Sync Python backend dependencies with uv
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv sync --python 3.12
+
+  proto:
+    desc: Generate Python gRPC code
+    dir: '{{.BACKEND_DIR}}'
+    deps:
+      - sync
+    cmds:
+      - ./scripts/generate_proto.sh
+
+  lint:
+    desc: Lint Python backend code
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv run ruff check .
+      - uv run ruff format --check .
+      - uv run mypy app
+
+  test:
+    desc: Test Python backend code
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - |
+        if find . -path './.venv' -prune -o \( -name 'test_*.py' -o -name '*_test.py' \) -print | grep -q .; then
+          uv run pytest
+        else
+          echo "No Python tests found"
+        fi
+
+  package:
+    desc: Build Python backend package
+    dir: '{{.BACKEND_DIR}}'
+    deps:
+      - proto
+    cmds:
+      - uv build
+
+  image:
+    desc: Build backend Docker image
+    dir: '{{.BACKEND_DIR}}'
+    deps:
+      - proto
+    cmds:
+      - docker compose build backend
+
+  seed:
+    desc: Seed local Postgres with Scripture, Catechism, Church Fathers, Canon Law, and Councils
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - ./scripts/seed_local_db.sh
+
+  import:douay:
+    desc: Import the downloaded Project Gutenberg Douay-Rheims Bible
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv run python scripts/import_douay_rheims.py
+
+  import:catechism:
+    desc: Import local Catechism of the Catholic Church data
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv run python scripts/import_catechism.py --download-missing
+
+  import:fathers:
+    desc: Import public-domain early Church Fathers writings
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv run python scripts/import_church_fathers.py --download-missing
+
+  scrape:canon-law:
+    desc: Scrape the 1983 Code of Canon Law from the Vatican website
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv run python scripts/scrape_canon_law.py
+
+  import:canon-law:
+    desc: Import the 1983 Code of Canon Law
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv run python scripts/import_canon_law.py
+
+  scrape:councils:
+    desc: Scrape ecumenical council decrees from public-domain sources
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv run python scripts/scrape_councils.py
+
+  import:councils:
+    desc: Import ecumenical council decrees
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - uv run python scripts/import_councils.py
+
+  build:
+    desc: Build Python package and Docker image
+    cmds:
+      - task backend:package
+      - task backend:image
+
+  up:
+    desc: Build and start the local backend stack
+    dir: '{{.BACKEND_DIR}}'
+    deps:
+      - proto
+    cmds:
+      - docker compose up --build -d
+
+  down:
+    desc: Stop the local backend stack
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - docker compose down
+
+  logs:
+    desc: Follow backend logs
+    dir: '{{.BACKEND_DIR}}'
+    cmds:
+      - docker compose logs -f backend

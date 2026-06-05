@@ -1,0 +1,29 @@
+version: '3'
+
+tasks:
+  check:
+    desc: Check required local build tools
+    cmds:
+      - |
+        export PATH="{{.GOPATH}}/bin:$PATH"
+        missing=0
+        for tool in task uv go docker protoc protoc-gen-go protoc-gen-go-grpc; do
+          if command -v "$tool" >/dev/null 2>&1; then
+            echo "ok: $tool"
+          else
+            echo "missing: $tool"
+            missing=1
+          fi
+        done
+        if [ "$missing" -ne 0 ]; then
+          echo
+          echo "macOS setup: task tools:install:mac"
+          exit 1
+        fi
+
+  install:mac:
+    desc: Install local build tools on macOS with Homebrew and Go
+    cmds:
+      - brew install uv protobuf
+      - go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+      - go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest

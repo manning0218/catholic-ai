@@ -1,0 +1,72 @@
+version: '3'
+
+tasks:
+  deps:
+    desc: Download Go CLI dependencies
+    dir: '{{.CLI_DIR}}'
+    cmds:
+      - go mod download
+      - go mod tidy
+
+  proto:
+    desc: Generate Go gRPC code
+    dir: '{{.CLI_DIR}}'
+    preconditions:
+      - sh: command -v protoc
+        msg: "protoc is required. Install Protocol Buffers first."
+      - sh: PATH="{{.GOPATH}}/bin:$PATH" command -v protoc-gen-go
+        msg: "protoc-gen-go is required. Run: go install google.golang.org/protobuf/cmd/protoc-gen-go@latest"
+      - sh: PATH="{{.GOPATH}}/bin:$PATH" command -v protoc-gen-go-grpc
+        msg: "protoc-gen-go-grpc is required. Run: go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest"
+    cmds:
+      - PATH="{{.GOPATH}}/bin:$PATH" ./scripts/generate_proto.sh
+
+  fmt:
+    desc: Format Go CLI code
+    dir: '{{.CLI_DIR}}'
+    cmds:
+      - go fmt ./...
+
+  lint:
+    desc: Lint Go CLI code
+    dir: '{{.CLI_DIR}}'
+    cmds:
+      - go vet ./...
+
+  test:
+    desc: Test Go CLI code
+    dir: '{{.CLI_DIR}}'
+    cmds:
+      - go test ./...
+
+  build:
+    desc: Build local Go CLI binary
+    dir: '{{.CLI_DIR}}'
+    deps:
+      - deps
+      - proto
+    cmds:
+      - mkdir -p dist
+      - go build -ldflags "-X main.version={{.VERSION}}" -o dist/{{.CLI_APP}} ./cmd/catholicai
+
+  run:
+    desc: Run the Go CLI against the local backend
+    dir: '{{.CLI_DIR}}'
+    deps:
+      - build
+    cmds:
+      - ./dist/{{.CLI_APP}} chat --stream
+
+  cross:
+    desc: Build cross-platform Go CLI binaries
+    dir: '{{.CLI_DIR}}'
+    deps:
+      - deps
+      - proto
+    cmds:
+      - mkdir -p dist
+      - GOOS=darwin GOARCH=amd64 go build -ldflags "-X main.version={{.VERSION}}" -o dist/{{.CLI_APP}}-darwin-amd64 ./cmd/catholicai
+      - GOOS=darwin GOARCH=arm64 go build -ldflags "-X main.version={{.VERSION}}" -o dist/{{.CLI_APP}}-darwin-arm64 ./cmd/catholicai
+      - GOOS=linux GOARCH=amd64 go build -ldflags "-X main.version={{.VERSION}}" -o dist/{{.CLI_APP}}-linux-amd64 ./cmd/catholicai
+      - GOOS=linux GOARCH=arm64 go build -ldflags "-X main.version={{.VERSION}}" -o dist/{{.CLI_APP}}-linux-arm64 ./cmd/catholicai
+      - GOOS=windows GOARCH=amd64 go build -ldflags "-X main.version={{.VERSION}}" -o dist/{{.CLI_APP}}-windows-amd64.exe ./cmd/catholicai

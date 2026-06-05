@@ -1,0 +1,42 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/YOUR_ORG/catholic-ai-backend
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  name: ""
+
+service:
+  type: ClusterIP
+  grpcPort: 50051
+  healthPort: 8080
+
+env:
+  APP_ENV: production
+  LOG_LEVEL: info
+  GRPC_PORT: "50051"
+  HEALTH_PORT: "8080"
+  EMBEDDING_MODEL: text-embedding-3-small
+  ROUTER_MODEL: router-slm
+  VERIFIER_MODEL: verifier-slm
+
+secrets:
+  DATABASE_URL: ""
+  OPENAI_API_KEY: ""
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70

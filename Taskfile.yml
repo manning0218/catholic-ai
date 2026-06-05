@@ -1,0 +1,87 @@
+version: '3'
+
+vars:
+  BACKEND_DIR: backend
+  CLI_DIR: cli/catholicai
+  CLI_APP: catholicai
+  VERSION: '{{.VERSION | default "0.1.0"}}'
+  GOPATH:
+    sh: go env GOPATH
+
+env:
+  PATH:
+    sh: echo "{{.GOPATH}}/bin:$PATH"
+
+includes:
+  backend:
+    taskfile: ./taskfiles/backend.yml
+    dir: .
+  cli:
+    taskfile: ./taskfiles/cli.yml
+    dir: .
+  tools:
+    taskfile: ./taskfiles/tools.yml
+    dir: .
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  deps:
+    desc: Install dependencies for backend and CLI
+    cmds:
+      - task backend:sync
+      - task cli:deps
+
+  proto:
+    desc: Generate backend and CLI protobuf clients
+    cmds:
+      - task tools:check
+      - task backend:proto
+      - task cli:proto
+
+  lint:
+    desc: Lint backend and CLI code
+    cmds:
+      - task backend:lint
+      - task cli:lint
+
+  test:
+    desc: Test backend and CLI code
+    cmds:
+      - task backend:test
+      - task cli:test
+
+  build:
+    desc: Build backend package/image and CLI binary
+    cmds:
+      - task tools:check
+      - task backend:build
+      - task cli:build
+
+  ci:
+    desc: Run full local validation
+    cmds:
+      - task tools:check
+      - task deps
+      - task proto
+      - task lint
+      - task test
+      - task build
+
+  up:
+    desc: Build and start the local backend stack
+    cmds:
+      - task backend:up
+
+  down:
+    desc: Stop the local backend stack
+    cmds:
+      - task backend:down
+
+  logs:
+    desc: Follow backend logs
+    cmds:
+      - task backend:logs

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "catholic-ai-backend.fullname" . }}
+data:
+  APP_ENV: {{ .Values.env.APP_ENV | quote }}
+  LOG_LEVEL: {{ .Values.env.LOG_LEVEL | quote }}
+  GRPC_PORT: {{ .Values.env.GRPC_PORT | quote }}
+  HEALTH_PORT: {{ .Values.env.HEALTH_PORT | quote }}
+  EMBEDDING_MODEL: {{ .Values.env.EMBEDDING_MODEL | quote }}
+  ROUTER_MODEL: {{ .Values.env.ROUTER_MODEL | quote }}
+  VERIFIER_MODEL: {{ .Values.env.VERIFIER_MODEL | quote }}

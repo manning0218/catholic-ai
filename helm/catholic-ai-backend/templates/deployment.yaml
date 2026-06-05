@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "catholic-ai-backend.fullname" . }}
+  labels:
+    {{- include "catholic-ai-backend.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "catholic-ai-backend.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "catholic-ai-backend.selectorLabels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "catholic-ai-backend.serviceAccountName" . }}
+      containers:
+        - name: backend
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: grpc
+              containerPort: {{ .Values.service.grpcPort }}
+            - name: health
+              containerPort: {{ .Values.service.healthPort }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "catholic-ai-backend.fullname" . }}
+            - secretRef:
+                name: {{ include "catholic-ai-backend.fullname" . }}
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: health
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

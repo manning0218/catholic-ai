@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Decrees of the Ecumenical Councils",
+    "author": "Catholic Church",
+    "language": "en",
+    "source_type": "councils",
+    "canonical_ref": "Ecumenical Councils",
+    "url": "https://www.papalencyclicals.net/councils/",
+    "download_url": null,
+    "local_path": "data/councils/councils.json",
+    "rights_status": "local_use",
+    "rights_notes": "Public-domain English translations of ecumenical council decrees. Early councils from Nicene and Post-Nicene Fathers (public domain). Later council texts from Vatican archives.",
+    "metadata": {
+      "source": "Multiple public-domain sources",
+      "councils": [
+        "Nicaea I (325)",
+        "Constantinople I (381)",
+        "Ephesus (431)",
+        "Chalcedon (451)",
+        "Constantinople II (553)",
+        "Constantinople III (680-681)",
+        "Nicaea II (787)",
+        "Constantinople IV (869-870)",
+        "Lateran I (1123)",
+        "Lateran II (1139)",
+        "Lateran III (1179)",
+        "Lateran IV (1215)",
+        "Lyons I (1245)",
+        "Lyons II (1274)",
+        "Vienne (1311-1312)",
+        "Constance (1414-1418)",
+        "Basel-Florence (1431-1449)",
+        "Lateran V (1512-1517)",
+        "Trent (1545-1563)",
+        "Vatican I (1869-1870)",
+        "Vatican II (1962-1965)"
+      ]
+    }
+  }
+]
